@@ -10,10 +10,10 @@ jobs:
           distribution: temurin
           java-version: 25
       - run: |
-          unzip -q "$(ls *.zip | grep -v mod-esmeralda | head -n1)" -d projeto
+          unzip -q "$(ls *.zip | grep -vx esmerald.zip | grep -vx mod-esmeralda.zip | head -n1)" -d projeto
           cd "$(dirname "$(find projeto -name gradlew | head -n1)")"
           rm -rf src
-          unzip -q "$GITHUB_WORKSPACE/mod-esmeralda.zip"
+          unzip -q "$GITHUB_WORKSPACE/esmerald.zip"
           chmod +x gradlew
           ./gradlew build
           mkdir "$GITHUB_WORKSPACE/pronto"
